@@ -171,7 +171,6 @@ packages:
   - ntfsprogs
   - nvme-cli
   - nxpwireless-firmware
-  - open-vm-tools-desktop
   - opensc
   - openssh-clients
   - openssh-server

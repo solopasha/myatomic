@@ -116,6 +116,7 @@ exclude-packages:
   - plasma-discover-notifier
   - plasma-discover-rpm-ostree
   - plasma-keyboard
+  - gtk4
 
 repos:
   - copr:copr.fedorainfracloud.org:solopasha:kitty
