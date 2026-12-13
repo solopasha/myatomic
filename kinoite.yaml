@@ -121,6 +121,7 @@ exclude-packages:
 repos:
   - copr:copr.fedorainfracloud.org:solopasha:kitty
   - copr:copr.fedorainfracloud.org:solopasha:playground
+  - copr:copr.fedorainfracloud.org:solopasha:qt6-test
   - custom-repo
   - fedora
   - kde6-copr-github:gear
