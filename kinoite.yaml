@@ -117,6 +117,7 @@ exclude-packages:
   - plasma-discover-rpm-ostree
   - plasma-keyboard
   - gtk4
+  - kaccounts-fedora
 
 repos:
   - copr:copr.fedorainfracloud.org:solopasha:kitty
