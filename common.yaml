@@ -91,6 +91,7 @@ packages:
   - e2fsprogs
   - ethtool
   - exfatprogs
+  - fedora-release-ostree-desktop
   - fedora-repos-archive
   - fedora-repos-ostree
   - fedora-workstation-repositories
@@ -145,7 +146,6 @@ packages:
   - liberation-mono-fonts
   - liberation-sans-fonts
   - liberation-serif-fonts
-  - libertas-firmware
   - libglvnd-gles
   - libva-intel-media-driver
   - linux-firmware
@@ -170,7 +170,6 @@ packages:
   - ntfs-3g
   - ntfsprogs
   - nvme-cli
-  - nxpwireless-firmware
   - opensc
   - openssh-clients
   - openssh-server
@@ -296,6 +295,8 @@ exclude-packages:
   - NetworkManager-vpnc
   - libcurl-minimal
   - yama-ptrace-enable
+  - fedora-logos
+  - fedora-logos-httpd
 
 postprocess:
   - |
@@ -402,4 +403,47 @@ postprocess:
 
     cat > /usr/lib/tmpfiles.d/kernel-config.conf << 'EOF'
     L /boot/config-%v - - - - /usr/lib/modules/%v/config
+    EOF
+
+  - |
+    #!/usr/bin/bash
+    set -xeuo pipefail
+
+    # Fixup release info until we get our own release package
+    rm -rf /usr/lib/swidtag
+
+    PRETTY_NAME="Fedora solopasha Remix"
+    ID="fedora-solopasha-remix"
+    ID_LIKE="fedora"
+    VERSION="$(source /usr/lib/os-release; echo "${OSTREE_VERSION}")"
+    VERSION_ID="$(source /usr/lib/os-release; echo "${VERSION_ID}")"
+    VARIANT="KDE Nightly"
+    VARIANT_ID="kde"
+    VERSION_CODENAME="Moonrise"
+
+    sed -i \
+      -e "s|^NAME=.*|NAME=\"$PRETTY_NAME\"|" \
+      -e "s|^VERSION=.*|VERSION=\"$VERSION ($VARIANT)\"|" \
+      -e "s|^ID=.*|ID=\"${ID}\"\nID_LIKE=\"${ID_LIKE}\"|" \
+      -e "s|^VERSION_CODENAME=.*|VERSION_CODENAME=\"$VERSION_CODENAME\"|" \
+      -e "s|^PRETTY_NAME=.*|PRETTY_NAME=\"${PRETTY_NAME} ${VARIANT} (${VERSION})\"|" \
+      -e "s|^VARIANT=.*|VARIANT=\"$VARIANT\"|" \
+      -e "s|^VARIANT_ID=.*|VARIANT_ID=$VARIANT_ID|" \
+      -e "s|^DEFAULT_HOSTNAME=.*|DEFAULT_HOSTNAME=${ID}|" \
+      -e "/^HOME_URL=/d" \
+      -e "/^DOCUMENTATION_URL=/d" \
+      -e "/^SUPPORT_URL=/d" \
+      -e "/^BUG_REPORT_URL=/d" \
+      -e "/^CPE_NAME=/d" \
+      -e "/^REDHAT_BUGZILLA_PRODUCT=/d" \
+      -e "/^REDHAT_BUGZILLA_PRODUCT_VERSION=/d" \
+      -e "/^REDHAT_SUPPORT_PRODUCT=/d" \
+      -e "/^REDHAT_SUPPORT_PRODUCT_VERSION=/d" \
+      /usr/lib/os-release
+
+    # Configure dnf copr plugin to use Fedora chroots until we get our own release package
+    mkdir -p /usr/share/dnf/plugins
+    cat <<'EOF' > /usr/share/dnf/plugins/copr.vendor.conf
+    [main]
+    distribution = fedora
     EOF
