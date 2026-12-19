@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  kernel: 7.3.9-300.fc45
+  kernel: latest
   signkey: f577861e
 
 jobs:
@@ -236,13 +236,13 @@ jobs:
       - name: Rm non-relevant repos
         if: env.kernel == 'latest'
         run: |
-          sed '/kernel-koji/d' -i kinoite.yaml
+          sed '/kernel-koji/d' -i kde.yaml
 
       - name: Figure out version
         id: buildid
         run: |
           date_now="$(date -u "+%Y%m%d")"
-          fedora_version="$(rpm-ostree compose tree --print-only kinoite.yaml | jq -r '."mutate-os-release"')"
+          fedora_version="$(rpm-ostree compose tree --print-only kde.yaml | jq -r '."mutate-os-release"')"
           version_remote="$(skopeo inspect "docker://${IMAGENAME}:${fedora_version}" | jq -r '.Labels."org.opencontainers.image.version"' || :)"
           if [[ -n "${version_remote}" ]]; then
             date_remote="${version_remote%\.*}"
@@ -285,7 +285,7 @@ jobs:
           cp RPM-GPG-KEY-${{ github.repository_owner }} /etc/pki/rpm-gpg/
           mkdir -p cache
 
-          echo "Composing kinoite ${{ steps.buildid.outputs.fedora_version }}.${{ steps.buildid.outputs.buildid }} ..."
+          echo "Composing kde ${{ steps.buildid.outputs.fedora_version }}.${{ steps.buildid.outputs.buildid }} ..."
 
           rpm-ostree compose image \
             --cachedir=cache \
@@ -293,8 +293,8 @@ jobs:
             --max-layers 265 \
             --format oci \
             --label="org.opencontainers.image.version=${{ steps.buildid.outputs.fedora_version }}.${{ steps.buildid.outputs.buildid }}" \
-            "kinoite.yaml" \
-            "kinoite-build"
+            "kde.yaml" \
+            "kde-build"
 
       - name: Key
         env:
@@ -312,7 +312,7 @@ jobs:
 
           for i in {1..5}; do
             skopeo copy ${SKOPEO_ARGS} \
-              "oci:kinoite-build" \
+              "oci:kde-build" \
               "docker://${IMAGENAME}:${{ steps.buildid.outputs.fedora_version }}.${{ steps.buildid.outputs.buildid }}" && break || sleep $((5 * i))
           done
 

@@ -1,7 +1,7 @@
 include:
   - common.yaml
 
-ref: solopasha/45/${basearch}/kinoite-unstable
+ref: solopasha/45/${basearch}/kde-nightly
 rojig:
   name: fedora-kde-nightly-remix
   summary: 'Fedora KDE Nightly Remix'
@@ -9,9 +9,6 @@ rojig:
 
 packages:
   - fedora-release-kinoite
-  # Explicitely not included via comps
-  # See: https://pagure.io/fedora-kde/SIG/issue/295
-  - plasma-welcome-fedora
   - fprintd-pam
   - kde-settings-pulseaudio
   - libappindicator-gtk3
@@ -73,6 +70,8 @@ repo-packages:
       - kfind
       - khelpcenter
       - kjournald
+      - konsole
+      - konsole-part
       - krfb
       - kwalletmanager5
       - kwrite
@@ -111,8 +110,6 @@ exclude-packages:
   - xwaylandvideobridge
   - startup-notification
   - plasma-workspace-wallpapers
-  - konsole
-  - konsole-part
   - plasma-discover
   - plasma-discover-notifier
   - plasma-discover-rpm-ostree

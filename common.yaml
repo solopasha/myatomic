@@ -94,7 +94,6 @@ packages:
   - fedora-release-ostree-desktop
   - fedora-repos-archive
   - fedora-repos-ostree
-  - fedora-workstation-repositories
   - file
   - filesystem
   - firewalld
@@ -162,7 +161,6 @@ packages:
   - mtr
   - ncurses
   - NetworkManager
-  - NetworkManager-config-connectivity-fedora
   - NetworkManager-wifi
   - nfs-utils
   - nss-altfiles
@@ -419,7 +417,7 @@ postprocess:
     VERSION_ID="$(source /usr/lib/os-release; echo "${VERSION_ID}")"
     VARIANT="KDE Nightly"
     VARIANT_ID="kde"
-    VERSION_CODENAME="Moonrise"
+    VERSION_CODENAME="moonrise"
 
     sed -i \
       -e "s|^NAME=.*|NAME=\"$PRETTY_NAME\"|" \
@@ -446,4 +444,16 @@ postprocess:
     cat <<'EOF' > /usr/share/dnf/plugins/copr.vendor.conf
     [main]
     distribution = fedora
+    EOF
+
+  - |
+    systemctl mask rpm-ostree-countme.timer rpm-ostree-countme.service
+
+  - |
+    cat > /usr/lib/NetworkManager/conf.d/20-connectivity.conf << 'EOF'
+    [connectivity]
+    enabled=true
+    uri=http://connectivitycheck.gstatic.com/generate_204
+    response=
+    interval=300
     EOF
