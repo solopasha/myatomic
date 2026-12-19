@@ -130,8 +130,6 @@ packages:
   - iptables-nft
   - iptstate
   - iputils
-  - iwlegacy-firmware
-  - iwlwifi-dvm-firmware
   - iwlwifi-mvm-firmware
   - kbd
   - kernel
@@ -153,7 +151,6 @@ packages:
   - lvm2
   - man-db
   - man-pages
-  - mcelog
   - mdadm
   - mesa-dri-drivers
   - mesa-vulkan-drivers
@@ -185,10 +182,8 @@ packages:
   - prefixdevname
   - procps-ng
   - psmisc
-  - qcom-wwan-firmware
   - qemu-guest-agent
   - quota
-  - realmd
   - realtek-firmware
   - rootfiles
   - rpm
@@ -202,7 +197,6 @@ packages:
   - shadow-utils
   - skopeo
   - solopasha-atomic-configs
-  - sos
   - spice-vdagent
   - spice-webdavd
   - sudo
@@ -222,7 +216,6 @@ packages:
   - usbutils
   - util-linux
   - vim-minimal
-  - virtualbox-guest-additions
   - wget2-wget
   - which
   - whois
@@ -295,6 +288,12 @@ exclude-packages:
   - yama-ptrace-enable
   - fedora-logos
   - fedora-logos-httpd
+  - tiwilink-firmware
+  - qcom-wwan-firmware
+  - nxpwireless-firmware
+  - libertas-firmware
+  - iwlegacy-firmware
+  - iwlwifi-dvm-firmware
 
 postprocess:
   - |
@@ -447,9 +446,15 @@ postprocess:
     EOF
 
   - |
+    #!/usr/bin/bash
+    set -xeuo pipefail
+
     systemctl mask rpm-ostree-countme.timer rpm-ostree-countme.service
 
   - |
+    #!/usr/bin/bash
+    set -xeuo pipefail
+
     cat > /usr/lib/NetworkManager/conf.d/20-connectivity.conf << 'EOF'
     [connectivity]
     enabled=true

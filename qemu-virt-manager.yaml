@@ -10,14 +10,26 @@ packages:
   - libvirt-daemon-lock
   - libvirt-daemon-plugin-lockd
   - libvirt-daemon-proxy
-  - qemu-kvm
-  - qemu-system-aarch64
+  - qemu-audio-pa
+  - qemu-audio-pipewire
+  - qemu-audio-spice
+  - qemu-char-spice
+  - qemu-device-display-qxl
+  - qemu-device-display-virtio-gpu-gl
+  - qemu-device-display-virtio-gpu-pci
+  - qemu-device-display-virtio-gpu-pci-gl
+  - qemu-device-uefi-vars
+  - qemu-device-usb-host
+  - qemu-device-usb-redirect
+  - qemu-kvm-core
   - qemu-user-static-aarch64
   - virt-install
   - virt-manager
   - virt-viewer
+  - virtiofsd
 
 exclude-packages:
+  - edk2-aarch64
   - libvirt-daemon-driver-storage-gluster
   - libvirt-daemon-driver-storage-iscsi
   - libvirt-daemon-driver-storage-mpath
@@ -26,6 +38,25 @@ exclude-packages:
   - nbdkit
   - nbdkit-curl-plugin
   - nbdkit-ssh-plugin
+  - qemu-audio-jack
+  - qemu-audio-oss
+  - qemu-audio-sdl
+  - qemu-block-blkio
+  - qemu-block-dmg
+  - qemu-block-iscsi
+  - qemu-block-nfs
+  - qemu-block-rbd
+  - qemu-block-ssh
+  - qemu-char-baum
+  - qemu-device-display-vhost-user-gpu
+  - qemu-device-display-virtio-gpu-pci-rutabaga
+  - qemu-device-display-virtio-gpu-rutabaga
+  - qemu-device-display-virtio-vga-rutabaga
+  - qemu-device-usb-smartcard
+  - qemu-pr-helper
+  - qemu-ui-curses
+  - qemu-ui-gtk
+  - qemu-ui-sdl
   - qemu-user-static-alpha
   - qemu-user-static-arm
   - qemu-user-static-cris

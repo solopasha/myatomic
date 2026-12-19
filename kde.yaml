@@ -48,7 +48,6 @@ repo-packages:
       - plasma-login-manager
       - spectacle
       - plasma-desktop
-      - plasma-desktop-doc
   - repo: kde6-copr-github:gear
     packages:
       - ark
